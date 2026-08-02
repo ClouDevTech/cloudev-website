@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   education,
@@ -13,22 +12,12 @@ export default function HomePage() {
     <main>
       <section className="hero">
         <div className="hero-copy">
-          <div className="hero-brand reveal">
-            <Image
-              src="/cloudev-logo.png"
-              alt={site.name}
-              width={360}
-              height={108}
-              priority
-              className="hero-logo"
-            />
-          </div>
-          <p className="eyebrow reveal reveal--delay-1">{site.tagline}</p>
-          <h1 className="reveal reveal--delay-2">
+          <p className="eyebrow reveal">{site.tagline}</p>
+          <h1 className="reveal reveal--delay-1">
             Technology and education, built as one practice.
           </h1>
-          <p className="lede reveal reveal--delay-3">{site.longDescription}</p>
-          <div className="cta-row reveal reveal--delay-4">
+          <p className="lede reveal reveal--delay-2">{site.longDescription}</p>
+          <div className="cta-row reveal reveal--delay-3">
             <Link className="btn" href={technologies.href}>
               ClouDev Technologies
             </Link>

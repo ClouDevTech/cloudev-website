@@ -345,18 +345,6 @@ h3 {
   max-width: 46rem;
 }
 
-.hero-brand {
-  display: flex;
-  align-items: center;
-  margin-bottom: 2rem;
-}
-
-.hero-logo {
-  height: clamp(4.6rem, 12vw, 7rem);
-  width: auto;
-  mix-blend-mode: multiply;
-}
-
 .hero-visual {
   position: absolute;
   inset: 6% 0 auto auto;

@@ -1,103 +1,179 @@
 import Image from "next/image";
+import Link from "next/link";
+import {
+  education,
+  engagementSteps,
+  principles,
+  site,
+  technologies,
+} from "../data/site";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <main>
+      <section className="hero">
+        <div className="hero-copy">
+          <div className="hero-brand reveal">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+              src="/cloudev-logo.png"
+              alt={site.name}
+              width={360}
+              height={108}
+              priority
+              className="hero-logo"
             />
-            Deploy now
-          </a>
+          </div>
+          <p className="eyebrow reveal reveal--delay-1">{site.tagline}</p>
+          <h1 className="reveal reveal--delay-2">
+            Technology and education, built as one practice.
+          </h1>
+          <p className="lede reveal reveal--delay-3">{site.longDescription}</p>
+          <div className="cta-row reveal reveal--delay-4">
+            <Link className="btn" href={technologies.href}>
+              ClouDev Technologies
+            </Link>
+            <Link className="btn btn--ghost" href={education.href}>
+              ClouDev Education
+            </Link>
+          </div>
+        </div>
+
+        <div className="hero-visual" aria-hidden="true">
+          <div className="hero-visual__glow" />
+          <div className="hero-visual__ring" />
+          <div className="hero-visual__grid" />
+          <div className="hero-visual__code">
+            <span>build</span>
+            <span>secure</span>
+            <span>teach</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="pillars" aria-label="ClouDev business units">
+        <Link href={technologies.href} className="pillar">
+          <p className="pillar-kicker">01 · Services</p>
+          <h2>{technologies.name}</h2>
+          <p className="muted lead-muted">{technologies.tagline}</p>
+          <p className="muted">{technologies.intro}</p>
+          <ul className="compact-list">
+            {technologies.services.slice(0, 4).map((service) => (
+              <li key={service.title}>{service.title}</li>
+            ))}
+          </ul>
+          <span className="pillar-arrow">Explore services →</span>
+        </Link>
+        <Link href={education.href} className="pillar">
+          <p className="pillar-kicker">02 · Learning</p>
+          <h2>{education.name}</h2>
+          <p className="muted lead-muted">{education.tagline}</p>
+          <p className="muted">{education.intro}</p>
+          <ul className="compact-list">
+            {education.programmes.map((programme) => (
+              <li key={programme.title}>{programme.title}</li>
+            ))}
+          </ul>
+          <span className="pillar-arrow">Explore programmes →</span>
+        </Link>
+      </section>
+
+      <section className="section">
+        <div className="section-head section-head--wide">
+          <p className="eyebrow">Capabilities</p>
+          <h2>What teams ask us to own.</h2>
+          <p className="muted">
+            Product delivery, cloud platforms, automation, and security—connected
+            end to end so shipping stays reliable as you grow.
+          </p>
+        </div>
+        <div className="capability-grid">
+          {technologies.capabilities.map((item) => (
+            <p key={item} className="capability-item">
+              {item}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <p className="eyebrow">How we work</p>
+          <h2>Secure delivery, taught by people who ship.</h2>
+          <p className="muted">
+            Clients get production-ready systems. Learners get curricula shaped
+            by the same cloud, DevOps, and security practice.
+          </p>
+        </div>
+        <div className="process-list">
+          {engagementSteps.map((step, index) => (
+            <article key={step.title} className="process-item">
+              <span className="item-num">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3>{step.title}</h3>
+                <p className="muted">{step.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <p className="eyebrow">Principles</p>
+          <h2>What stays true across every engagement.</h2>
+        </div>
+        <div className="principle-list">
+          {principles.map((item, index) => (
+            <article key={item.title} className="principle-item">
+              <span className="item-num">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3>{item.title}</h3>
+                <p className="muted">{item.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <p className="eyebrow">Sectors</p>
+          <h2>Experience where trust matters.</h2>
+        </div>
+        <div className="sector-strip" aria-label="Sectors served">
+          {technologies.sectors.map((sector) => (
+            <span key={sector}>{sector}</span>
+          ))}
+        </div>
+      </section>
+
+      <section className="cta-band">
+        <div>
+          <p className="eyebrow">Next step</p>
+          <h2>Tell us what you are building—or learning.</h2>
+          <p className="muted" style={{ marginTop: "0.75rem", maxWidth: "32rem" }}>
+            Project kickoff, architecture review, cohort enrolment, or a quick
+            question—we will point you to the right side of ClouDev.
+          </p>
+        </div>
+        <div className="cta-row">
+          <Link className="btn" href="/contact">
+            Contact ClouDev
+          </Link>
           <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            className="btn btn--ghost"
+            href={education.externalUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noreferrer"
           >
-            Read our docs
+            Open Education site
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+    </main>
   );
 }
